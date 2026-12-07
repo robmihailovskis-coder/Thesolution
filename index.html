@@ -4,436 +4,362 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>thesolution | Restorānu vadības pakalpojumi</title>
-<meta name="description" content="thesolution palīdz restorāniem sakārtot izmaksas, komandu, piegādes un viesu apkalpošanu. Pieteikties konsultācijai ir viegli.">
+<meta name="description" content="Restorānu vadības pakalpojumi: izmaksu kontrole, komandas vadība, ēdienkartes inženierija un restorāna atvēršana. Pieteiciet bezmaksas konsultāciju.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: { extend: {
-    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-    colors: { accent: { DEFAULT: '#f59e0b', dark: '#d97706' } }
-  } }
-}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-.reveal.show{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-details summary::-webkit-details-marker{display:none}
-details[open] .chev{transform:rotate(180deg)}
+/* VOICE: confident, warm, practical; a seasoned operator talking to an owner.
+   IDEA: the kitchen pass: order tickets on a rail, a plate ready to go out.
+   PICTURE: hero scene of a ticket rail with three service tickets over a plated dish.
+   COLOUR and TYPE: wine #5b1428 dominant, warm white, saffron #f0a422 accent; Fraunces titles, Inter Tight body.
+   LAYOUT: full-bleed wine hero, light bands below, saffron call-to-action band, wine footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf3,#170a0f);--card:light-dark(#ffffff,#241218);--ink:light-dark(#22141a,#f7ede6);--mute:light-dark(#6d5a60,#c7b3b8);
+--line:light-dark(#ecdfd4,#3a222a);--wine:#5b1428;--wine2:#7a1c37;--saf:#f0a422;--saf2:#ffc75a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(36px,5.4vw,58px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:21px}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.lede{font-size:19px;color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid transparent;font:600 16px/1 "Inter Tight",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--saf);outline-offset:3px}
+.btn-saf{background:var(--saf);color:#2a0a14;box-shadow:0 6px 20px -6px #f0a42299}.btn-saf:hover{background:var(--saf2)}
+.btn-ghost{border-color:currentColor;background:transparent;color:inherit}
+.btn-wine{background:var(--wine);color:#fff}.btn-wine:hover{background:var(--wine2)}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--wine) 94%,transparent);backdrop-filter:blur(10px);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Fraunces,serif;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
+.links a{display:block;padding:12px 14px;border-radius:10px;text-decoration:none;font-weight:500}
+.links a:hover,.links a.on{background:#ffffff1f}
+.burger{display:none;background:none;border:0;color:#fff;width:48px;height:48px;border-radius:10px;cursor:pointer}
+@media(max-width:900px){.burger{display:grid;place-items:center}
+.links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--wine);padding:8px 16px 20px;gap:2px;display:none}
+.links.open{display:flex}.links .btn{margin-top:8px}}
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 80% 20%,#8a2444 0,transparent 60%),var(--wine);color:#fff;padding:clamp(40px,6vw,88px) max(5vw,16px) clamp(56px,7vw,100px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero p.lede{color:#f3dfe5}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 22px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:0;color:#f3dfe5;font-size:15px}
+.ticks li::before{content:"✓";color:var(--saf);font-weight:700;margin-right:8px}
+.scene{width:100%;height:auto;max-height:520px}
+.scene .tk{transform-origin:top center;animation:sway 5s ease-in-out infinite}
+.scene .tk:nth-of-type(2){animation-delay:-1.6s}.scene .tk:nth-of-type(3){animation-delay:-3.1s}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.scene{max-height:360px}}
+/* services */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px #5b142866}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--saf) 22%,transparent);color:light-dark(var(--wine),var(--saf2));margin-bottom:16px}
+.ico svg{width:28px;height:28px}
+.card p{color:var(--mute);margin:0}
+.more{margin-top:14px;background:none;border:0;padding:8px 0;color:light-dark(var(--wine2),var(--saf2));font:600 16px "Inter Tight",sans-serif;cursor:pointer}
+.card ul{margin:12px 0 0;padding-left:20px;color:var(--mute)}
+/* check */
+.alt{background:light-dark(#f6ece2,#1f0f15)}
+.check{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
+.qs{display:grid;gap:10px}
+.q{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;cursor:pointer;min-height:56px}
+.q input{width:22px;height:22px;accent-color:var(--wine);flex:none}
+.res{background:var(--wine);color:#fff;border-radius:20px;padding:30px;position:sticky;top:92px}
+.meter{height:12px;background:#ffffff26;border-radius:99px;overflow:hidden;margin:14px 0 18px}
+.meter i{display:block;height:100%;width:0;background:var(--saf);border-radius:99px;transition:width .4s}
+.score{font:700 clamp(44px,6vw,64px)/1 Fraunces,serif}
+.res p{color:#f3dfe5}
+@media(max-width:820px){.check{grid-template-columns:1fr}.res{position:static}}
+/* packages */
+.pk{display:flex;flex-direction:column}
+.pk.hot{border:2px solid var(--saf);position:relative}
+.badge{position:absolute;top:-14px;left:24px;background:var(--saf);color:#2a0a14;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px}
+.price{font:700 26px Fraunces,serif;margin:4px 0 14px;white-space:nowrap}
+.pk ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
+.pk li{padding:8px 0;border-top:1px solid var(--line);color:var(--ink)}
+.pk li::before{content:"✓";color:light-dark(var(--wine2),var(--saf));font-weight:700;margin-right:10px}
+/* steps */
+.steps{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:36px;counter-reset:s}
+.step{border-top:3px solid var(--saf);padding-top:18px}
+.step b{display:block;font:700 15px "Inter Tight";color:light-dark(var(--wine2),var(--saf2));margin-bottom:6px}
+.step p{color:var(--mute)}
+/* faq */
+.faq{max-width:860px;margin-top:28px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:600;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:28px;color:light-dark(var(--wine2),var(--saf));transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-right:40px}
+/* contact */
+.contact{background:var(--saf);color:#2a0a14}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#ffffff8c;border-radius:16px;padding:14px 16px;margin:20px 0}
+.mail a{font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.mail .btn{min-height:44px;padding:8px 16px;font-size:15px}
+form{background:#fff;color:#22141a;border-radius:22px;padding:clamp(20px,3vw,34px);display:grid;gap:14px;box-shadow:0 30px 60px -30px #5b142880}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.row,.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px "Inter Tight",sans-serif;padding:12px 14px;border:1.5px solid #dccdc2;border-radius:12px;background:#fffdf9;color:#22141a;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.err{color:#b3261e;font-size:14px;font-weight:500;min-height:0}
+.note{font-size:14px;color:#6d5a60;margin:0}
+/* footer */
+footer{background:var(--wine);color:#f3dfe5;padding:40px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer a{color:#fff}
+/* toast, top */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#22141a;color:#fff;padding:14px 20px;border-radius:14px;z-index:99;transition:transform .3s;max-width:calc(100% - 32px);box-shadow:0 12px 30px -10px #0008}
+.toast.show{transform:translate(-50%,0)}
+.top{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;border:0;background:var(--saf);color:#2a0a14;font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:40;box-shadow:0 8px 20px -8px #0007}
+.top.show{opacity:1;pointer-events:auto}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.scene .tk{animation:none}.btn,.card{transition:none}}
 </style>
 </head>
-<body class="bg-white text-slate-800 font-sans antialiased">
-
-<!-- Kopīgais anime varonis (ilustrācijas detaļas) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <g id="bust">
-      <ellipse cx="0" cy="-12" rx="66" ry="62" fill="currentColor"/>
-      <path d="M-85 250Q-85 95 -32 72Q0 96 32 72Q85 95 85 250Z" fill="#fff" stroke="#e2e8f0" stroke-width="3"/>
-      <g fill="#cbd5e1"><circle cx="-12" cy="120" r="5"/><circle cx="-12" cy="155" r="5"/><circle cx="12" cy="120" r="5"/><circle cx="12" cy="155" r="5"/></g>
-      <rect x="-12" y="48" width="24" height="30" rx="8" fill="#fbd5bd"/>
-      <path d="M-34 68Q0 94 34 68L38 90Q0 116 -38 90Z" fill="#e5484d"/>
-      <circle r="55" fill="#fde2cf"/>
-      <path d="M-55 -10Q-50 -55 0 -57Q50 -55 55 -10Q35 -35 18 -25Q5 -45 -10 -25Q-32 -37 -55 -10Z" fill="currentColor"/>
-      <path d="M-56 -20Q-70 25 -50 45Q-55 5 -47 -18Z" fill="currentColor"/>
-      <path d="M56 -20Q70 25 50 45Q55 5 47 -18Z" fill="currentColor"/>
-      <g stroke="#e2e8f0" stroke-width="3" fill="#fff">
-        <circle cx="-34" cy="-92" r="27"/><circle cx="34" cy="-92" r="27"/><circle cx="0" cy="-108" r="33"/>
-        <rect x="-48" y="-86" width="96" height="30" rx="8"/>
-      </g>
-      <g transform="translate(-22 8)">
-        <ellipse rx="10" ry="14" fill="#fff"/><ellipse cy="2" rx="7.5" ry="11" style="fill:var(--iris,#4a90d9)"/>
-        <ellipse cy="3" rx="4" ry="7" fill="#1e2a44"/><circle cx="3" cy="-3" r="3.5" fill="#fff"/><circle cx="-3" cy="6" r="1.6" fill="#fff"/>
-        <path d="M-11 -6Q0 -17 11 -6" fill="none" stroke="#2b1d38" stroke-width="3.5" stroke-linecap="round"/>
-      </g>
-      <g transform="translate(22 8)">
-        <ellipse rx="10" ry="14" fill="#fff"/><ellipse cy="2" rx="7.5" ry="11" style="fill:var(--iris,#4a90d9)"/>
-        <ellipse cy="3" rx="4" ry="7" fill="#1e2a44"/><circle cx="3" cy="-3" r="3.5" fill="#fff"/><circle cx="-3" cy="6" r="1.6" fill="#fff"/>
-        <path d="M-11 -6Q0 -17 11 -6" fill="none" stroke="#2b1d38" stroke-width="3.5" stroke-linecap="round"/>
-      </g>
-      <ellipse cx="-36" cy="30" rx="9" ry="5" fill="#ff8fa3" opacity=".55"/>
-      <ellipse cx="36" cy="30" rx="9" ry="5" fill="#ff8fa3" opacity=".55"/>
-      <path d="M-8 33Q0 43 8 33Z" fill="#b5524a"/>
-    </g>
-    <g id="pony"><path d="M50 -45Q108 -35 96 40Q84 -2 50 -12Z" fill="currentColor"/></g>
-    <pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 0H40V40" fill="none" stroke="#f3dcc0" stroke-width="2"/></pattern>
-    <pattern id="tile2" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 0H40V40" fill="none" stroke="#2c3c55" stroke-width="2"/></pattern>
-    <clipPath id="clipHero"><rect width="600" height="500" rx="28"/></clipPath>
-    <clipPath id="clipBand"><rect width="900" height="360" rx="24"/></clipPath>
-  </defs>
-</svg>
-
-<!-- Navigācija -->
-<header class="fixed top-0 inset-x-0 z-40 bg-white/85 backdrop-blur border-b border-slate-200">
-  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-    <a href="#top" class="text-xl font-extrabold tracking-tight">the<span class="text-accent-dark">solution</span></a>
-    <nav class="hidden md:flex gap-8 text-sm font-medium text-slate-600">
-      <a href="#pakalpojumi" class="hover:text-slate-900">Pakalpojumi</a>
-      <a href="#process" class="hover:text-slate-900">Kā strādāju</a>
-      <a href="#pakotnes" class="hover:text-slate-900">Pakotnes</a>
-      <a href="#par-mani" class="hover:text-slate-900">Par mani</a>
-      <a href="#bvj" class="hover:text-slate-900">BUJ</a>
-    </nav>
-    <div class="flex items-center gap-3">
-      <a href="#anketa" class="hidden sm:inline-block bg-slate-900 text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-slate-700">Pieteikties konsultācijai</a>
-      <button id="menuBtn" class="md:hidden p-2 rounded-lg border border-slate-200" aria-label="Izvēlne" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
-  </div>
-  <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-5 py-4 space-y-3 text-sm font-medium">
-    <a href="#pakalpojumi" class="block">Pakalpojumi</a>
-    <a href="#process" class="block">Kā strādāju</a>
-    <a href="#pakotnes" class="block">Pakotnes</a>
-    <a href="#par-mani" class="block">Par mani</a>
-    <a href="#bvj" class="block">BUJ</a>
-    <a href="#anketa" class="block bg-slate-900 text-white text-center font-semibold px-5 py-3 rounded-full">Pieteikties konsultācijai</a>
-  </div>
+<body>
+<header>
+<nav class="nav" aria-label="Galvenā navigācija">
+<a class="logo" href="#sakums" aria-label="Uz sākumu">
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f0a422"/><circle cx="20" cy="20" r="11" fill="none" stroke="#5b1428" stroke-width="2.5"/><path d="M15 13v8m-2.5-8v5a2.5 2.5 0 005 0v-5M25 13c-2 2-2 6 0 8v6" stroke="#5b1428" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+thesolution</a>
+<button class="burger" id="burger" aria-label="Atvērt izvēlni" aria-expanded="false" aria-controls="links">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<ul class="links" id="links">
+<li><a href="#pakalpojumi">Pakalpojumi</a></li>
+<li><a href="#parbaude">Pašpārbaude</a></li>
+<li><a href="#paketes">Paketes</a></li>
+<li><a href="#process">Process</a></li>
+<li><a href="#buj">BUJ</a></li>
+<li><a class="btn btn-saf" href="#kontakti">Sazināties</a></li>
+</ul>
+</nav>
 </header>
 
-<main id="top">
-
-<!-- Hero -->
-<section class="pt-28 pb-16 md:pt-36 md:pb-24 bg-gradient-to-b from-amber-50 to-white">
-  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
-    <div>
-      <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-dark bg-amber-100 px-3 py-1.5 rounded-full mb-6">Restorānu vadības pakalpojumi</p>
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]">Restorāns, kas strādā <span class="text-accent-dark">raiti</span>, nevis uz steigas.</h1>
-      <p class="mt-6 text-lg text-slate-600 max-w-lg">Palīdzu restorānu vadītājiem sakārtot izmaksas, komandas darbu, piegādes un viesu apkalpošanu, lai serviss ir mierīgāks un rezultāts skaidrāks.</p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#anketa" class="bg-accent text-slate-900 font-bold px-7 py-4 rounded-full hover:bg-accent-dark hover:text-white transition">Piesakies 10 minūšu sarunai</a>
-        <a href="#pakalpojumi" class="border border-slate-300 font-semibold px-7 py-4 rounded-full hover:bg-slate-50">Skatīt pakalpojumus</a>
-      </div>
-      <ul class="mt-8 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-slate-600 max-w-md">
-        <li>✓ Pirmā saruna bez saistībām</li>
-        <li>✓ Individuāls risinājums</li>
-        <li>✓ Praktiski, nevis teorētiski</li>
-        <li>✓ Zāle un virtuve kopā</li>
-      </ul>
-    </div>
-
-    <!-- Ilustrācija: šefpavārs virtuvē -->
-    <div>
-      <svg viewBox="0 0 600 500" class="w-full h-auto drop-shadow-2xl" role="img" aria-label="Anime stila šefpavārs virtuvē ar kausu rokā">
-        <g clip-path="url(#clipHero)">
-          <rect width="600" height="500" fill="#fff4e6"/>
-          <rect width="600" height="374" fill="url(#tile)"/>
-          <!-- logs -->
-          <rect x="50" y="50" width="150" height="130" rx="10" fill="#bfe3ff" stroke="#8a5a3c" stroke-width="8"/>
-          <path d="M125 50V180M50 115H200" stroke="#8a5a3c" stroke-width="6"/>
-          <circle cx="92" cy="90" r="16" fill="#fff" opacity=".75"/>
-          <!-- plaukts ar burkām -->
-          <rect x="50" y="228" width="150" height="9" rx="3" fill="#8a5a3c"/>
-          <rect x="62" y="194" width="30" height="34" rx="6" fill="#f87171"/><rect x="100" y="200" width="30" height="28" rx="6" fill="#facc15"/><rect x="138" y="190" width="34" height="38" rx="6" fill="#86efac"/>
-          <!-- piekarināmie panni -->
-          <path d="M390 36H590" stroke="#6b7280" stroke-width="5" stroke-linecap="round"/>
-          <g stroke="#4b5563" stroke-width="7" stroke-linecap="round"><path d="M430 36V68M490 36V66M550 36V70"/></g>
-          <g fill="#4b5563"><circle cx="430" cy="92" r="24"/><circle cx="490" cy="90" r="20"/><circle cx="550" cy="94" r="26"/></g>
-          <g fill="#6b7280"><circle cx="430" cy="92" r="15"/><circle cx="490" cy="90" r="12"/><circle cx="550" cy="94" r="17"/></g>
-          <!-- zvaigznītes -->
-          <g fill="#f59e0b"><path d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z" transform="translate(230 120)"/><path d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z" transform="translate(385 200) scale(.7)"/><path d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z" transform="translate(160 150) scale(.6)"/></g>
-          <!-- šefpavārs -->
-          <g transform="translate(300 185)"><use href="#bust" style="color:#3b2a4a"/></g>
-          <!-- letiņa -->
-          <rect y="350" width="600" height="150" fill="#8a5a3c"/>
-          <rect y="350" width="600" height="22" fill="#c58b5c"/>
-          <g fill="none" stroke="#6e452c" stroke-width="4"><rect x="30" y="392" width="160" height="90" rx="8"/><rect x="220" y="392" width="160" height="90" rx="8"/><rect x="410" y="392" width="160" height="90" rx="8"/></g>
-          <g fill="#e0b07a"><circle cx="175" cy="437" r="5"/><circle cx="235" cy="437" r="5"/><circle cx="395" cy="437" r="5"/><circle cx="425" cy="437" r="5"/></g>
-          <!-- dēlītis ar tomātiem -->
-          <rect x="50" y="336" width="130" height="14" rx="4" fill="#e0b07a"/>
-          <circle cx="80" cy="322" r="14" fill="#ef4444"/><circle cx="108" cy="326" r="12" fill="#f87171"/><path d="M76 310l4 4 4-4" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <!-- katls -->
-          <rect x="470" y="302" width="100" height="50" rx="10" fill="#8892a0"/>
-          <path d="M464 302Q520 272 576 302Z" fill="#a5afbb"/><circle cx="520" cy="282" r="5" fill="#6b7280"/>
-          <g fill="none" stroke="#d6c4ae" stroke-width="4" stroke-linecap="round"><path d="M500 262Q490 246 502 234Q514 222 502 208"/><path d="M540 262Q530 246 542 234Q554 222 542 208"/></g>
-          <!-- rokas -->
-          <path d="M238 292Q200 325 196 348L226 360Q242 332 254 308Z" fill="#fff" stroke="#e2e8f0" stroke-width="3"/>
-          <circle cx="206" cy="352" r="13" fill="#fde2cf"/>
-          <path d="M362 290Q405 280 440 240L462 258Q425 305 378 325Z" fill="#fff" stroke="#e2e8f0" stroke-width="3"/>
-          <path d="M452 245L505 168" stroke="#6b7280" stroke-width="6" stroke-linecap="round"/>
-          <ellipse cx="510" cy="160" rx="17" ry="12" transform="rotate(-35 510 160)" fill="#9aa5b1"/>
-          <circle cx="452" cy="245" r="13" fill="#fde2cf"/>
-        </g>
-      </svg>
-    </div>
-  </div>
+<main>
+<section class="hero" id="sakums">
+<div class="wrap">
+<div>
+<h1>Jūsu restorāns strādā raiti. Jūs atgūstat laiku.</h1>
+<p class="lede">Palīdzu restorānu, kafejnīcu un bāru īpašniekiem sakārtot izmaksas, komandu un ikdienas darbu, lai uzņēmums nes peļņu un nav atkarīgs no jūsu klātbūtnes katru vakaru.</p>
+<div class="ctas">
+<a class="btn btn-saf" href="#kontakti" data-pkg="Bezmaksas konsultācija">Pieteikt bezmaksas konsultāciju</a>
+<a class="btn btn-ghost" href="#pakalpojumi">Skatīt pakalpojumus</a>
+</div>
+<ul class="ticks"><li>Pirmā saruna bez maksas</li><li>Atbilde 24 stundu laikā</li><li>Darbs klātienē un attālināti</li></ul>
+</div>
+<svg class="scene" viewBox="0 0 520 470" role="img" aria-label="Virtuves izdales rinda ar trim pasūtījumu zīmītēm un gatavu ēdiena šķīvi">
+<defs>
+<linearGradient id="rail" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9e2dc"/><stop offset="1" stop-color="#9b8f88"/></linearGradient>
+<radialGradient id="plate" cx=".42" cy=".38"><stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#f1e9e2"/><stop offset="1" stop-color="#d8ccc2"/></radialGradient>
+<linearGradient id="pass" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9bdb5"/><stop offset="1" stop-color="#8d7f77"/></linearGradient>
+<g id="ln"><rect width="100" height="7" rx="3.5" fill="#d9cfc7"/></g>
+</defs>
+<ellipse cx="260" cy="250" rx="250" ry="150" fill="#ffffff" opacity=".05"/>
+<rect x="20" y="40" width="480" height="16" rx="8" fill="url(#rail)"/>
+<rect x="20" y="52" width="480" height="4" rx="2" fill="#00000033"/>
+<g class="tk"><g transform="translate(50 50)"><rect x="4" y="6" width="124" height="168" rx="6" fill="#00000040"/><rect width="124" height="168" rx="6" fill="#fffdf8"/><rect width="124" height="34" rx="6" fill="#f0a422"/><text x="14" y="23" font-family="Inter Tight,sans-serif" font-weight="700" font-size="14" fill="#2a0a14">IZMAKSAS</text><use href="#ln" x="14" y="52"/><use href="#ln" x="14" y="70" transform="scale(1)"/><rect x="14" y="88" width="70" height="7" rx="3.5" fill="#d9cfc7"/><rect x="14" y="120" width="96" height="30" rx="6" fill="#5b1428"/><text x="62" y="140" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="13" fill="#fff">PĀRTIKA %</text></g></g>
+<g class="tk"><g transform="translate(198 50)"><rect x="4" y="6" width="124" height="190" rx="6" fill="#00000040"/><rect width="124" height="190" rx="6" fill="#fffdf8"/><rect width="124" height="34" rx="6" fill="#5b1428"/><text x="14" y="23" font-family="Inter Tight,sans-serif" font-weight="700" font-size="14" fill="#fff">KOMANDA</text><g fill="#5b1428"><circle cx="30" cy="64" r="11"/><circle cx="62" cy="64" r="11"/><circle cx="94" cy="64" r="11"/></g><use href="#ln" x="14" y="92"/><use href="#ln" x="14" y="110"/><rect x="14" y="128" width="60" height="7" rx="3.5" fill="#d9cfc7"/><rect x="14" y="150" width="96" height="26" rx="13" fill="#f0a422"/><text x="62" y="167" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="12" fill="#2a0a14">GRAFIKS ✓</text></g></g>
+<g class="tk"><g transform="translate(346 50)"><rect x="4" y="6" width="124" height="160" rx="6" fill="#00000040"/><rect width="124" height="160" rx="6" fill="#fffdf8"/><rect width="124" height="34" rx="6" fill="#f0a422"/><text x="14" y="23" font-family="Inter Tight,sans-serif" font-weight="700" font-size="14" fill="#2a0a14">ĒDIENKARTE</text><g fill="#d9cfc7"><rect x="14" y="52" width="70" height="7" rx="3.5"/><rect x="14" y="72" width="84" height="7" rx="3.5"/><rect x="14" y="92" width="58" height="7" rx="3.5"/></g><g fill="#5b1428"><rect x="96" y="50" width="14" height="11" rx="2"/><rect x="96" y="90" width="14" height="11" rx="2"/></g><text x="14" y="140" font-family="Fraunces,serif" font-weight="700" font-size="20" fill="#5b1428">€ ↑</text></g></g>
+<rect x="0" y="380" width="520" height="34" rx="6" fill="url(#pass)"/>
+<rect x="0" y="408" width="520" height="62" fill="#3d0c1b" opacity=".6"/>
+<ellipse cx="270" cy="384" rx="130" ry="22" fill="#00000055"/>
+<ellipse cx="260" cy="360" rx="132" ry="44" fill="url(#plate)"/>
+<ellipse cx="260" cy="356" rx="88" ry="28" fill="#fbf6f1" stroke="#e5d9cf"/>
+<ellipse cx="248" cy="352" rx="44" ry="15" fill="#7a1c37"/>
+<ellipse cx="244" cy="348" rx="30" ry="9" fill="#9a2a48"/>
+<circle cx="286" cy="350" r="9" fill="#f0a422"/><circle cx="300" cy="358" r="6" fill="#ffc75a"/>
+<path d="M226 340c10-14 22-16 30-10" stroke="#6a9b4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M232 300c0-14 4-24 4-36M262 296c0-14-4-22-4-34M290 302c0-12 4-20 4-30" stroke="#fff" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/>
+</svg>
+</div>
 </section>
 
-<!-- Skaitļi -->
-<section class="border-y border-slate-200 bg-white">
-  <div class="max-w-6xl mx-auto px-5 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-    <div><div class="text-3xl font-black">10 min</div><div class="text-sm text-slate-500">pirmā saruna</div></div>
-    <div><div class="text-3xl font-black">Bez saistībām</div><div class="text-sm text-slate-500">sākotnējā konsultācija</div></div>
-    <div><div class="text-3xl font-black">1:1</div><div class="text-sm text-slate-500">individuāls darbs</div></div>
-    <div><div class="text-3xl font-black">Zāle + virtuve</div><div class="text-sm text-slate-500">viena komanda</div></div>
-  </div>
+<section class="band" id="pakalpojumi">
+<div class="wrap">
+<h2 class="rv">Ko es daru jūsu restorānam</h2>
+<p class="lede rv">Izvēlieties vienu jomu vai visu kompleksu. Katram pakalpojumam spiediet “Uzzināt vairāk”, lai redzētu, kas tieši ietilpst.</p>
+<div class="grid" id="svc"></div>
+</div>
 </section>
 
-<!-- Pakalpojumi -->
-<section id="pakalpojumi" class="py-20 md:py-28">
-  <div class="max-w-6xl mx-auto px-5">
-    <div class="reveal max-w-2xl mb-12">
-      <p class="text-accent-dark text-xs font-bold uppercase tracking-widest mb-3">Pakalpojumi</p>
-      <h2 class="text-3xl md:text-4xl font-black tracking-tight mb-4">Viss, kas nepieciešams restorāna ikdienas vadībai</h2>
-      <p class="text-slate-600 text-lg">Katrs restorāns ir atšķirīgs. Sākam ar to, kas jums šobrīd rada visvairāk problēmu.</p>
-    </div>
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <div class="reveal rounded-3xl border border-slate-200 p-7 hover:shadow-lg hover:-translate-y-1 transition">
-        <div class="w-12 h-12 rounded-2xl bg-amber-100 grid place-items-center text-2xl mb-4">💶</div>
-        <h3 class="font-bold text-lg mb-2">Izmaksu kontrole</h3>
-        <p class="text-slate-600">Produktu pašizmaksa, atkritumu samazināšana un skaidrs pārskats par to, kur paliek nauda.</p>
-      </div>
-      <div class="reveal rounded-3xl border border-slate-200 p-7 hover:shadow-lg hover:-translate-y-1 transition">
-        <div class="w-12 h-12 rounded-2xl bg-amber-100 grid place-items-center text-2xl mb-4">📖</div>
-        <h3 class="font-bold text-lg mb-2">Ēdienkartes analīze</h3>
-        <p class="text-slate-600">Kuri ēdieni nes peļņu un kuri tikai aizņem vietu kartē. Cenu un porciju sakārtošana.</p>
-      </div>
-      <div class="reveal rounded-3xl border border-slate-200 p-7 hover:shadow-lg hover:-translate-y-1 transition">
-        <div class="w-12 h-12 rounded-2xl bg-amber-100 grid place-items-center text-2xl mb-4">🗓️</div>
-        <h3 class="font-bold text-lg mb-2">Personāla plānošana</h3>
-        <p class="text-slate-600">Maiņu grafiki, kas atbilst noslodzei, un skaidrs pienākumu sadalījums katrā maiņā.</p>
-      </div>
-      <div class="reveal rounded-3xl border border-slate-200 p-7 hover:shadow-lg hover:-translate-y-1 transition">
-        <div class="w-12 h-12 rounded-2xl bg-amber-100 grid place-items-center text-2xl mb-4">🚚</div>
-        <h3 class="font-bold text-lg mb-2">Piegādes un krājumi</h3>
-        <p class="text-slate-600">Pasūtījumu ritms, piegādātāju salīdzināšana un krājumu uzskaite bez liekiem atlikumiem.</p>
-      </div>
-      <div class="reveal rounded-3xl border border-slate-200 p-7 hover:shadow-lg hover:-translate-y-1 transition">
-        <div class="w-12 h-12 rounded-2xl bg-amber-100 grid place-items-center text-2xl mb-4">🍽️</div>
-        <h3 class="font-bold text-lg mb-2">Viesu apkalpošana</h3>
-        <p class="text-slate-600">Servisa standarti, atsauksmju apkopošana un praktiski soļi, kā viesi atgriežas.</p>
-      </div>
-      <div class="reveal rounded-3xl border border-slate-200 p-7 hover:shadow-lg hover:-translate-y-1 transition">
-        <div class="w-12 h-12 rounded-2xl bg-amber-100 grid place-items-center text-2xl mb-4">✅</div>
-        <h3 class="font-bold text-lg mb-2">Darba kārtība un apmācība</h3>
-        <p class="text-slate-600">Kontrolsaraksti, instrukcijas un jauno darbinieku ievadapmācība, lai nekas nebūtu tikai vadītāja galvā.</p>
-      </div>
-    </div>
-  </div>
+<section class="band alt" id="parbaude">
+<div class="wrap">
+<h2 class="rv">Ātrā pašpārbaude: cik sakārtots ir jūsu restorāns?</h2>
+<p class="lede rv">Atzīmējiet apgalvojumus, kas par jums ir patiesi. Rezultāts parādīsies uzreiz, un to var nosūtīt man kopā ar pieteikumu.</p>
+<div class="check">
+<div class="qs" id="qs"></div>
+<aside class="res" aria-live="polite">
+<div>Jūsu rezultāts</div>
+<div class="score"><span id="sc">0</span>/8</div>
+<div class="meter"><i id="mt"></i></div>
+<h3 id="rt">Sāksim ar pamatiem</h3>
+<p id="rd">Atzīmējiet apgalvojumus pa kreisi.</p>
+<a class="btn btn-saf" href="#kontakti" id="rb">Apspriest rezultātu</a>
+</aside>
+</div>
+</div>
 </section>
 
-<!-- Tumšā sadaļa ar virtuves ilustrāciju -->
-<section class="bg-slate-900 text-white py-20 md:py-28">
-  <div class="max-w-6xl mx-auto px-5">
-    <div class="reveal max-w-2xl mb-10">
-      <p class="text-accent text-xs font-bold uppercase tracking-widest mb-3">Komandas darbs</p>
-      <h2 class="text-3xl md:text-4xl font-black tracking-tight mb-4">Virtuve un zāle kā viena komanda</h2>
-      <p class="text-slate-300 text-lg">Lielākā daļa problēmu rodas starp virtuvi un zāli. Palīdzu ieviest vienkāršu saziņu, skaidrus pasūtījumu ceļus un mierīgu servisa ritmu.</p>
-    </div>
-    <div class="reveal">
-      <svg viewBox="0 0 900 360" class="w-full h-auto rounded-3xl" role="img" aria-label="Divi anime stila pavāri strādā virtuves līnijā">
-        <g clip-path="url(#clipBand)">
-          <rect width="900" height="360" fill="#1e293b"/>
-          <rect width="900" height="360" fill="url(#tile2)"/>
-          <!-- gaismas -->
-          <g fill="#fde68a" opacity=".12"><path d="M120 80L180 80L240 290L60 290Z"/><path d="M420 80L480 80L540 290L360 290Z"/><path d="M720 80L780 80L840 290L660 290Z"/></g>
-          <g stroke="#64748b" stroke-width="3"><path d="M150 0V46M450 0V46M750 0V46"/></g>
-          <g fill="#f59e0b"><path d="M120 82Q120 46 150 46Q180 46 180 82Z"/><path d="M420 82Q420 46 450 46Q480 46 480 82Z"/><path d="M720 82Q720 46 750 46Q780 46 780 82Z"/></g>
-          <!-- čeku stienīte -->
-          <rect x="355" y="110" width="190" height="6" rx="3" fill="#94a3b8"/>
-          <g fill="#fff"><rect x="368" y="116" width="30" height="48" rx="3"/><rect x="408" y="116" width="30" height="38" rx="3"/><rect x="448" y="116" width="30" height="56" rx="3"/><rect x="488" y="116" width="30" height="44" rx="3"/></g>
-          <g stroke="#cbd5e1" stroke-width="2"><path d="M373 126H393M373 134H393M373 142H388M413 126H433M413 134H428M453 126H473M453 134H473M453 142H468M453 150H466M493 126H513M493 134H508"/></g>
-          <!-- pavāri -->
-          <g transform="translate(250 175) scale(.85)"><use href="#bust" style="color:#3b2a4a;--iris:#4a90d9"/></g>
-          <g transform="translate(650 175) scale(.85)"><use href="#pony" style="color:#9a3412"/><use href="#bust" style="color:#9a3412;--iris:#10b981"/></g>
-          <!-- galds -->
-          <rect y="268" width="900" height="92" fill="#475569"/>
-          <rect y="258" width="900" height="16" fill="#94a3b8"/>
-          <!-- katls kreisajā pusē -->
-          <rect x="70" y="222" width="90" height="36" rx="8" fill="#cbd5e1"/>
-          <path d="M64 222Q115 196 166 222Z" fill="#e2e8f0"/><circle cx="115" cy="204" r="5" fill="#94a3b8"/>
-          <g fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M95 186Q86 172 97 162Q108 152 97 140"/><path d="M135 186Q126 172 137 162Q148 152 137 140"/></g>
-          <!-- dēlītis centrā -->
-          <rect x="400" y="246" width="100" height="12" rx="4" fill="#e0b07a"/>
-          <circle cx="425" cy="234" r="12" fill="#ef4444"/><circle cx="452" cy="237" r="10" fill="#f87171"/><circle cx="477" cy="236" r="9" fill="#facc15"/>
-          <!-- panna labajā pusē -->
-          <rect x="775" y="240" width="80" height="14" rx="6" fill="#0f172a"/><rect x="853" y="244" width="38" height="6" rx="3" fill="#0f172a"/>
-          <g fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M800 228Q792 214 802 204Q812 194 802 182"/><path d="M830 228Q822 214 832 204Q842 194 832 182"/></g>
-          <!-- zvaigznītes -->
-          <g fill="#f59e0b"><path d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z" transform="translate(340 200)"/><path d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z" transform="translate(560 190) scale(.7)"/></g>
-        </g>
-      </svg>
-    </div>
-  </div>
+<section class="band" id="paketes">
+<div class="wrap">
+<h2 class="rv">Sadarbības paketes</h2>
+<p class="lede rv">Cena atkarīga no restorāna lieluma un uzdevumiem, tāpēc pēc pirmās sarunas saņemsiet konkrētu piedāvājumu.</p>
+<div class="grid" id="pkg"></div>
+</div>
 </section>
 
-<!-- Process -->
-<section id="process" class="py-20 md:py-28">
-  <div class="max-w-6xl mx-auto px-5">
-    <div class="reveal max-w-2xl mb-12">
-      <p class="text-accent-dark text-xs font-bold uppercase tracking-widest mb-3">Kā strādāju</p>
-      <h2 class="text-3xl md:text-4xl font-black tracking-tight mb-4">Četri soļi līdz skaidrākai ikdienai</h2>
-    </div>
-    <div class="grid gap-6 md:grid-cols-4">
-      <div class="reveal"><div class="text-5xl font-black text-amber-200 mb-2">01</div><h3 class="font-bold text-lg mb-1">Iepazīšanās saruna</h3><p class="text-slate-600">10 minūtēs noskaidrojam, kas jūsu restorānā darbojas un kas traucē.</p></div>
-      <div class="reveal"><div class="text-5xl font-black text-amber-200 mb-2">02</div><h3 class="font-bold text-lg mb-1">Situācijas pārskats</h3><p class="text-slate-600">Apskatām izmaksas, grafikus, piegādes un servisa ritmu.</p></div>
-      <div class="reveal"><div class="text-5xl font-black text-amber-200 mb-2">03</div><h3 class="font-bold text-lg mb-1">Rīcības plāns</h3><p class="text-slate-600">Saņemat īsu plānu ar prioritārajiem soļiem un termiņiem.</p></div>
-      <div class="reveal"><div class="text-5xl font-black text-amber-200 mb-2">04</div><h3 class="font-bold text-lg mb-1">Ieviešana un atbalsts</h3><p class="text-slate-600">Palīdzu ieviest izmaiņas un pārbaudu, vai tās dod rezultātu.</p></div>
-    </div>
-  </div>
+<section class="band alt" id="process">
+<div class="wrap">
+<h2 class="rv">Kā notiek sadarbība</h2>
+<div class="steps">
+<div class="step rv"><b>1. solis</b><h3>Saruna</h3><p>30 minūšu bezmaksas zvans vai tikšanās. Uzzinu jūsu mērķus un lielākās sāpes.</p></div>
+<div class="step rv"><b>2. solis</b><h3>Audits</h3><p>Apskatu skaitļus, ēdienkarti, grafikus un darba plūsmu zālē un virtuvē.</p></div>
+<div class="step rv"><b>3. solis</b><h3>Plāns</h3><p>Saņemat rakstisku rīcības plānu ar prioritātēm, termiņiem un sagaidāmo ietekmi.</p></div>
+<div class="step rv"><b>4. solis</b><h3>Ieviešana</h3><p>Ieviešam izmaiņas kopā ar jūsu komandu un sekojam rezultātiem katru mēnesi.</p></div>
+</div>
+</div>
 </section>
 
-<!-- Pakotnes -->
-<section id="pakotnes" class="py-20 md:py-28 bg-amber-50">
-  <div class="max-w-6xl mx-auto px-5">
-    <div class="reveal max-w-2xl mb-12">
-      <p class="text-accent-dark text-xs font-bold uppercase tracking-widest mb-3">Pakotnes</p>
-      <h2 class="text-3xl md:text-4xl font-black tracking-tight mb-4">Izvēlieties sev piemērotāko sadarbību</h2>
-    </div>
-    <div class="grid gap-6 md:grid-cols-3 items-stretch">
-      <div class="reveal bg-white rounded-3xl border border-slate-200 p-8 flex flex-col">
-        <h3 class="font-bold text-xl mb-1">Pirmā saruna</h3>
-        <p class="text-slate-500 text-sm mb-5">10 minūtes, bez saistībām</p>
-        <ul class="space-y-2 text-slate-600 mb-8 flex-1"><li>✓ Īss situācijas pārskats</li><li>✓ 2–3 praktiski ieteikumi</li><li>✓ Skaidrs nākamais solis</li></ul>
-        <a href="#anketa" class="text-center border border-slate-300 font-semibold px-6 py-3 rounded-full hover:bg-slate-50">Pieteikties</a>
-      </div>
-      <div class="reveal bg-slate-900 text-white rounded-3xl p-8 flex flex-col shadow-xl md:-translate-y-3">
-        <span class="self-start text-xs font-bold bg-accent text-slate-900 px-3 py-1 rounded-full mb-3">Populārākā</span>
-        <h3 class="font-bold text-xl mb-1">Restorāna audits</h3>
-        <p class="text-slate-400 text-sm mb-5">Cena pēc vienošanās</p>
-        <ul class="space-y-2 text-slate-300 mb-8 flex-1"><li>✓ Izmaksu un ēdienkartes analīze</li><li>✓ Komandas un grafiku pārskats</li><li>✓ Rakstisks rīcības plāns</li></ul>
-        <a href="#anketa" class="text-center bg-accent text-slate-900 font-bold px-6 py-3 rounded-full hover:bg-white">Pieteikties</a>
-      </div>
-      <div class="reveal bg-white rounded-3xl border border-slate-200 p-8 flex flex-col">
-        <h3 class="font-bold text-xl mb-1">Ilgtermiņa atbalsts</h3>
-        <p class="text-slate-500 text-sm mb-5">Cena pēc vienošanās</p>
-        <ul class="space-y-2 text-slate-600 mb-8 flex-1"><li>✓ Regulāras tikšanās</li><li>✓ Izmaiņu ieviešana kopā ar komandu</li><li>✓ Rezultātu uzraudzība</li></ul>
-        <a href="#anketa" class="text-center border border-slate-300 font-semibold px-6 py-3 rounded-full hover:bg-slate-50">Pieteikties</a>
-      </div>
-    </div>
-  </div>
+<section class="band" id="buj">
+<div class="wrap">
+<h2 class="rv">Biežāk uzdotie jautājumi</h2>
+<div class="faq" id="faq"></div>
+</div>
 </section>
 
-<!-- Par mani -->
-<section id="par-mani" class="py-20 md:py-28">
-  <div class="max-w-5xl mx-auto px-5 grid md:grid-cols-5 gap-10 items-center">
-    <div class="reveal md:col-span-2">
-      <div class="rounded-3xl bg-gradient-to-br from-amber-100 to-amber-200 overflow-hidden max-w-xs mx-auto">
-        <svg viewBox="-95 -150 190 240" class="w-full h-auto" role="img" aria-label="Anime stila portrets"><use href="#bust" style="color:#3b2a4a"/></svg>
-      </div>
-    </div>
-    <div class="reveal md:col-span-3">
-      <p class="text-accent-dark text-xs font-bold uppercase tracking-widest mb-3">Par mani</p>
-      <h2 class="text-3xl md:text-4xl font-black tracking-tight mb-4">Sveiki, esmu [Vārds Uzvārds]</h2>
-      <p class="text-slate-600 text-lg mb-4">Man ir pieredze darbā ar cilvēkiem un klientu apkalpošanā. Esmu attīstījis komunikācijas, pārdošanas, tirgus izpētes un finanšu plānošanas prasmes. (Aizstāj ar savu tekstu.)</p>
-      <blockquote class="border-l-4 border-accent pl-5 italic text-slate-700 text-lg">“Skaidras prioritātes un sakārtota komunikācija palīdz servisu vadīt mierīgāk un nodrošināt labāku viesu pieredzi.”</blockquote>
-      <p class="text-xs text-slate-400 mt-2">Piemēra teksts prototipam. Tā nav īsta klienta atsauksme.</p>
-    </div>
-  </div>
+<section class="band contact" id="kontakti">
+<div class="wrap">
+<div>
+<h2>Parunāsim par jūsu restorānu</h2>
+<p style="font-size:19px">Aizpildiet formu vai rakstiet tieši uz e-pastu. Atbildu 24 stundu laikā darba dienās.</p>
+<div class="mail">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+<a href="mailto:rob.mihailovskis@gmail.com" id="ml">rob.mihailovskis@gmail.com</a>
+<button class="btn btn-wine" type="button" id="cp">Kopēt adresi</button>
+</div>
+<p>Formas poga atvērs jūsu e-pasta programmu ar jau sagatavotu vēstuli. Atliek tikai nospiest “Sūtīt”.</p>
+</div>
+<form id="cf" novalidate>
+<div class="row">
+<label>Vārds, uzvārds<input id="fn" name="vards" autocomplete="name" required></label>
+<label>Restorāna nosaukums<input id="fr" name="restorans" autocomplete="organization"></label>
+</div>
+<div class="row">
+<label>E-pasts<input id="fe" name="epasts" type="email" autocomplete="email" required></label>
+<label>Tālrunis<input id="fp" name="talrunis" type="tel" autocomplete="tel"></label>
+</div>
+<label>Kas jūs interesē?<select id="fs" name="interese"></select></label>
+<label>Ziņa<textarea id="fm" name="zina" placeholder="Pastāstiet īsi par savu restorānu un to, ar ko vēlaties sākt" required></textarea></label>
+<div class="err" id="er" role="alert"></div>
+<button class="btn btn-wine" type="submit">Sagatavot e-pastu</button>
+<p class="note">Dati netiek glabāti šajā lapā. Vēstule tiek nosūtīta no jūsu e-pasta.</p>
+</form>
+</div>
 </section>
-
-<!-- BUJ -->
-<section id="bvj" class="py-20 md:py-28 bg-slate-50">
-  <div class="max-w-3xl mx-auto px-5">
-    <h2 class="reveal text-3xl md:text-4xl font-black tracking-tight mb-8 text-center">Biežāk uzdotie jautājumi</h2>
-    <div class="space-y-3">
-      <details class="reveal bg-white border border-slate-200 rounded-2xl p-5 group">
-        <summary class="flex justify-between items-center cursor-pointer font-semibold list-none">Vai pirmā saruna ir maksas?<span class="chev transition">⌄</span></summary>
-        <p class="mt-3 text-slate-600">Nē. Pirmā 10 minūšu saruna ir bez saistībām, lai abpusēji saprastu, vai un kā varu palīdzēt.</p>
-      </details>
-      <details class="reveal bg-white border border-slate-200 rounded-2xl p-5">
-        <summary class="flex justify-between items-center cursor-pointer font-semibold list-none">Vai strādājat tikai ar lieliem restorāniem?<span class="chev transition">⌄</span></summary>
-        <p class="mt-3 text-slate-600">Nē. Palīdzu gan nelielām kafejnīcām, gan restorāniem ar lielāku komandu. Risinājumu pielāgoju jūsu apjomam.</p>
-      </details>
-      <details class="reveal bg-white border border-slate-200 rounded-2xl p-5">
-        <summary class="flex justify-between items-center cursor-pointer font-semibold list-none">Cik ilgi aizņem pirmie rezultāti?<span class="chev transition">⌄</span></summary>
-        <p class="mt-3 text-slate-600">Dažus uzlabojumus, piemēram, grafiku vai pasūtījumu kārtību, var ieviest dažu nedēļu laikā. Tas atkarīgs no situācijas.</p>
-      </details>
-      <details class="reveal bg-white border border-slate-200 rounded-2xl p-5">
-        <summary class="flex justify-between items-center cursor-pointer font-semibold list-none">Kā notiek konsultācija?<span class="chev transition">⌄</span></summary>
-        <p class="mt-3 text-slate-600">Tiekamies klātienē vai attālināti, kā jums ērtāk. Laiku izvēlaties pieteikuma anketā.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- Pieteikuma anketa -->
-<section id="anketa" class="py-20 md:py-28">
-  <div class="max-w-3xl mx-auto px-5">
-    <div class="reveal text-center mb-10">
-      <p class="text-accent-dark text-xs font-bold uppercase tracking-widest mb-3">Konsultācija</p>
-      <h2 class="text-3xl md:text-4xl font-black tracking-tight mb-4">Pieteikties konsultācijai</h2>
-      <p class="text-slate-600">Aizpildiet anketu un izvēlieties ērtu datumu. Pieteikums nonāks e-pastā, un es apstiprināšu laiku.</p>
-    </div>
-
-    <form id="form" action="https://formspree.io/f/TAVS_FORMSPREE_ID" method="POST" class="reveal bg-white border border-slate-200 rounded-3xl shadow-lg p-6 md:p-10 grid gap-4 md:grid-cols-2">
-      <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off">
-      <input type="hidden" name="_subject" value="Jauns konsultācijas pieteikums (thesolution)">
-
-      <div><label class="block text-sm font-semibold mb-1" for="rest">Restorāna nosaukums *</label><input id="rest" name="restorans" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent"></div>
-      <div><label class="block text-sm font-semibold mb-1" for="adr">Restorāna adrese *</label><input id="adr" name="adrese" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent"></div>
-      <div><label class="block text-sm font-semibold mb-1" for="vards">Jūsu vārds *</label><input id="vards" name="vards" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent"></div>
-      <div><label class="block text-sm font-semibold mb-1" for="amats">Amats</label><input id="amats" name="amats" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent"></div>
-      <div><label class="block text-sm font-semibold mb-1" for="email">E-pasta adrese *</label><input id="email" type="email" name="email" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent"></div>
-      <div><label class="block text-sm font-semibold mb-1" for="tel">Tālruņa numurs</label><input id="tel" type="tel" name="talrunis" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent"></div>
-
-      <div><label class="block text-sm font-semibold mb-1" for="datums">Vēlamais datums *</label><input id="datums" type="date" name="datums" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent"></div>
-      <div><label class="block text-sm font-semibold mb-1" for="laiks">Vēlamais laiks *</label>
-        <select id="laiks" name="laiks" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent">
-          <option value="">Izvēlieties laiku</option>
-          <option>09:00 – 11:00</option>
-          <option>11:00 – 13:00</option>
-          <option>13:00 – 15:00</option>
-          <option>15:00 – 17:00</option>
-          <option>17:00 – 19:00</option>
-        </select></div>
-
-      <div class="md:col-span-2"><label class="block text-sm font-semibold mb-1" for="joma">Kurā jomā visvairāk nepieciešams atbalsts?</label>
-        <select id="joma" name="joma" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent">
-          <option>Izmaksu kontrole</option>
-          <option>Ēdienkartes analīze</option>
-          <option>Personāla plānošana</option>
-          <option>Piegādes un krājumi</option>
-          <option>Viesu apkalpošana</option>
-          <option>Darba kārtība un apmācība</option>
-          <option>Vairākas jomas</option>
-        </select></div>
-
-      <div class="md:col-span-2"><label class="block text-sm font-semibold mb-1" for="sit">Situācijas raksturojums *</label><textarea id="sit" name="situacija" rows="4" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent"></textarea></div>
-      <div class="md:col-span-2"><label class="block text-sm font-semibold mb-1" for="mers">Ko vēlaties panākt ar konsultācijas palīdzību?</label><textarea id="mers" name="merkis" rows="3" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent"></textarea></div>
-
-      <label class="md:col-span-2 flex items-start gap-3 text-sm text-slate-600"><input type="checkbox" name="piekrisana" required class="mt-1 accent-amber-500"><span>Piekrītu, ka norādītā kontaktinformācija tiek izmantota, lai sazinātos ar mani par šo pieteikumu. *</span></label>
-
-      <div class="md:col-span-2">
-        <button id="btn" type="submit" class="w-full md:w-auto bg-slate-900 text-white font-bold px-10 py-4 rounded-full hover:bg-slate-700 disabled:opacity-60">Nosūtīt pieteikumu</button>
-        <p id="status" role="status" class="mt-3 text-sm font-semibold"></p>
-      </div>
-      <p class="md:col-span-2 text-xs text-slate-400">* Obligāti aizpildāmie lauki.</p>
-    </form>
-  </div>
-</section>
-
 </main>
 
-<!-- Kājene -->
-<footer class="bg-slate-900 text-slate-400">
-  <div class="max-w-6xl mx-auto px-5 py-12 grid gap-8 md:grid-cols-3">
-    <div>
-      <div class="text-xl font-extrabold text-white mb-2">the<span class="text-accent">solution</span></div>
-      <p class="text-sm">Restorānu vadības pakalpojumi: izmaksas, komanda, piegādes un viesu apkalpošana.</p>
-    </div>
-    <div class="text-sm space-y-2">
-      <div class="text-white font-semibold">Navigācija</div>
-      <a class="block hover:text-white" href="#pakalpojumi">Pakalpojumi</a>
-      <a class="block hover:text-white" href="#pakotnes">Pakotnes</a>
-      <a class="block hover:text-white" href="#anketa">Pieteikties</a>
-    </div>
-    <div class="text-sm space-y-2">
-      <div class="text-white font-semibold">Kontakti</div>
-      <p>Vārds Uzvārds</p>
-      <a class="block hover:text-white" href="mailto:tavs@epasts.lv">tavs@epasts.lv</a>
-    </div>
-  </div>
-  <div class="border-t border-white/10 py-5 text-center text-xs">© thesolution · Vārds Uzvārds · Mājaslapas prototips</div>
+<footer>
+<div class="wrap">
+<a class="logo" href="#sakums">thesolution</a>
+<span>Konsultācijas restorāniem, kafejnīcām un bāriem · <a href="mailto:rob.mihailovskis@gmail.com">rob.mihailovskis@gmail.com</a></span>
+<span>© <span id="yr"></span></span>
+</div>
 </footer>
 
+<button class="top" id="top" aria-label="Uz augšu">↑</button>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-// Mobilā izvēlne
-var menuBtn = document.getElementById('menuBtn');
-var mobileMenu = document.getElementById('mobileMenu');
-menuBtn.addEventListener('click', function(){
-  var open = mobileMenu.classList.toggle('hidden') === false;
+{
+const EMAIL='rob.mihailovskis@gmail.com';
+const I={
+coin:'<path d="M12 3v18M17 7H9.5a3 3 0 000 6h5a3 3 0 010 6H6"/>',
+team:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/>',
+menu:'<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h4"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+key:'<path d="M4 21V10l8-6 8 6v11h-6v-6h-4v6z"/>',
+chart:'<path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/>'};
+const svc=[
+['coin','Izmaksu kontrole','Pārtikas, dzērienu un darbaspēka izmaksu analīze un samazināšana.',['Pašizmaksas kalkulācijas katram ēdienam','Inventarizācijas un norakstījumu sistēma','Piegādātāju līgumu pārskatīšana']],
+['team','Komandas vadība','Pieņemšana darbā, apmācība un skaidri pienākumi zālē un virtuvē.',['Amatu apraksti un standarti','Jaunu darbinieku apmācības plāns','Efektīvi maiņu grafiki']],
+['menu','Ēdienkartes inženierija','Ēdienkarte, kas pārdod vairāk un ar labāku peļņu.',['Ēdienu rentabilitātes analīze','Cenu un izkārtojuma optimizācija','Sezonālās ēdienkartes plānošana']],
+['star','Viesu pieredze','Serviss, kas atved viesus atpakaļ un rada labas atsauksmes.',['Servisa standarti un skripti','Atsauksmju pārvaldība','Pārdošanas apmācība viesmīļiem']],
+['key','Restorāna atvēršana','No koncepcijas līdz pirmajam vakaram bez dārgām kļūdām.',['Koncepcija un biznesa plāns','Telpu plānojums un aprīkojums','Atvēršanas plāns un komandas sagatavošana']],
+['chart','Procesi un atskaites','Ikdienas rutīna un skaitļi, kas ļauj vadīt restorānu no attāluma.',['Atvēršanas un slēgšanas kontrolsaraksti','Nedēļas KPI atskaite','Kases un noliktavas sistēmu sakārtošana']]];
+const pk=[
+['Audits','Vienreizējs',false,['Restorāna darbības audits klātienē','Izmaksu un ēdienkartes analīze','Rakstisks ziņojums ar ieteikumiem','Rezultātu apspriešana 1 stundas sesijā']],
+['Partneris','Ikmēneša sadarbība',true,['Viss, kas ietilpst auditā','Regulāras vizītes un ieviešanas atbalsts','Komandas apmācības','Ikmēneša atskaite un plāna korekcijas','Atbalsts pa tālruni un e-pastu']],
+['Atvēršana','Projekts',false,['Koncepcija un biznesa plāns','Ēdienkarte un pašizmaksas','Komandas atlase un apmācība','Atbalsts pirmajās darba nedēļās']]];
+const qs=['Es zinu katra ēdiena pašizmaksu un uzcenojumu','Pārtikas izmaksas pārbaudu vismaz reizi mēnesī','Inventarizācija notiek regulāri un pēc vienotas kārtības','Darbiniekiem ir rakstiski standarti un pienākumi','Maiņu grafiks tiek veidots pēc apgrozījuma prognozes','Ēdienkarte pēdējā gada laikā ir pārskatīta pēc pārdošanas datiem','Es regulāri atbildu uz viesu atsauksmēm','Restorāns strādā labi arī tad, kad manis nav uz vietas'];
+const faq=[
+['Kādiem uzņēmumiem jūs strādājat?','Restorāniem, kafejnīcām, bāriem, bistro un ēdināšanas uzņēmumiem, gan jauniem, gan tādiem, kas strādā jau gadiem.'],
+['Cik maksā sadarbība?','Pirmā saruna ir bez maksas. Pēc tās sagatavoju konkrētu piedāvājumu, jo cena atkarīga no restorāna lieluma un uzdevumu apjoma.'],
+['Vai strādājat arī attālināti?','Jā. Daudzas lietas, piemēram, skaitļu analīzi un atskaites, var darīt attālināti, bet auditu un apmācības iesaku klātienē.'],
+['Cik ātri būs redzami rezultāti?','Pirmās izmaiņas, piemēram, izmaksu kontrole un grafiki, parasti dod efektu jau pirmajā mēnesī. Lielākas pārmaiņas prasa vairāk laika.'],
+['Vai mana informācija paliks konfidenciāla?','Protams. Jūsu skaitļi un iekšējā informācija netiek nodota trešajām personām, un pēc vajadzības varam parakstīt konfidencialitātes līgumu.']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const $=id=>document.getElementById(id);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),3200)};
+
+$('svc').innerHTML=svc.map((s,i)=>`<article class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p><ul id="m${i}" hidden>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul><button class="more" type="button" aria-expanded="false" aria-controls="m${i}" data-i="${i}">Uzzināt vairāk ↓</button></article>`).join('');
+$('svc').addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const u=$('m'+b.dataset.i),o=u.hidden;u.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Paslēpt ↑':'Uzzināt vairāk ↓'});
+
+$('pkg').innerHTML=pk.map(p=>`<article class="card pk rv${p[2]?' hot':''}">${p[2]?'<span class="badge">Populārākā</span>':''}<h3>${p[0]}</h3><div class="price">${p[1]}</div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p[2]?'btn-saf':'btn-wine'}" href="#kontakti" data-pkg="Pakete: ${p[0]}">Izvēlēties “${p[0]}”</a></article>`).join('');
+
+$('faq').innerHTML=faq.map(f=>`<details class="rv"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+$('faq').addEventListener('toggle',e=>{if(e.target.open)for(const d of $('faq').querySelectorAll('details'))if(d!==e.target)d.open=false},true);
+
+const opts=['Bezmaksas konsultācija',...pk.map(p=>'Pakete: '+p[0]),...svc.map(s=>s[1]),'Cits jautājums'];
+$('fs').innerHTML=opts.map(o=>`<option>${esc(o)}</option>`).join('');
+
+let score=0;
+$('qs').innerHTML=qs.map((q,i)=>`<label class="q"><input type="checkbox" data-i="${i}"><span>${q}</span></label>`).join('');
+const rate=()=>{const c=[...$('qs').querySelectorAll('input')];score=c.filter(x=>x.checked).length;$('sc').textContent=score;$('mt').style.width=score/8*100+'%';
+const [t,d,b]=score<=3?['Ir daudz vietas izaugsmei','Pamata sistēmas vēl nav ieviestas. Iesaku sākt ar auditu, lai atrastu, kur aizplūst nauda.','Pakete: Audits']:score<=6?['Labs pamats, bet ir ko uzlabot','Daļa sistēmu darbojas. Ikmēneša sadarbība palīdzēs sakārtot pārējo un noturēt rezultātu.','Pakete: Partneris']:['Lieliski sakārtots restorāns','Jums jau ir stipra bāze. Varam strādāt pie izaugsmes, jaunas ēdienkartes vai otrās vietas atvēršanas.','Cits jautājums'];
+$('rt').textContent=t;$('rd').textContent=d;$('rb').dataset.pkg=b};
+$('qs').addEventListener('change',rate);
+
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pkg]');if(!a)return;$('fs').value=a.dataset.pkg;
+if(a.id==='rb'&&!$('fm').value)$('fm').value=`Pašpārbaudes rezultāts: ${score}/8. Vēlos apspriest, ar ko sākt.`;
+setTimeout(()=>$('fn').focus({preventScroll:true}),600)});
+
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);toast('E-pasta adrese nokopēta')}catch{const r=document.createRange();r.selectNodeContents($('ml'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Adrese iezīmēta. Nospiediet Ctrl+C, lai kopētu')}});
+
+$('cf').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim();
+const miss=[];if(!v('fn'))miss.push('vārdu');if(!/^\S+@\S+\.\S+$/.test(v('fe')))miss.push('derīgu e-pastu');if(!v('fm'))miss.push('ziņu');
+if(miss.length){$('er').textContent='Lūdzu, ievadiet '+miss.join(', ')+'.';return}$('er').textContent='';
+const subj=`${v('fs')}${v('fr')?' – '+v('fr'):''}`;
+const body=`Labdien!\n\n${v('fm')}\n\nVārds: ${v('fn')}\nRestorāns: ${v('fr')||'-'}\nE-pasts: ${v('fe')}\nTālrunis: ${v('fp')||'-'}\nInterese: ${v('fs')}`;
+location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+toast('Atveras jūsu e-pasta programma. Ja tā neatvērās, rakstiet uz '+EMAIL)});
+
+const bg=$('burger'),ln=$('links');
+bg.addEventListener('click',()=>{const o=ln.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Aizvērt izvēlni':'Atvērt izvēlni')});
+ln.addEventListener('click',e=>{if(e.target.closest('a')){ln.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+
+$('top').addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+addEventListener('scroll',()=>$('top').classList.toggle('show',scrollY>600),{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const navLinks=[...ln.querySelectorAll('a[href^="#"]:not(.btn)')];
+const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
+
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
