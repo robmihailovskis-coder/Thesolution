@@ -7,12 +7,12 @@
 <meta name="description" content="Restorānu vadības pakalpojumi: izmaksu kontrole, komandas vadība, ēdienkartes inženierija un restorāna atvēršana. Pieteiciet bezmaksas konsultāciju.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: confident, warm, practical; a seasoned operator talking to an owner.
    IDEA: the kitchen pass: order tickets on a rail, a plate ready to go out.
    PICTURE: hero scene of a ticket rail with three service tickets over a plated dish.
-   COLOUR and TYPE: wine #5b1428 dominant, warm white, saffron #f0a422 accent; Fraunces titles, Inter Tight body.
+   COLOUR and TYPE: wine #5b1428 dominant, warm white, saffron #f0a422 accent; Montserrat titles, Inter Tight body.
    LAYOUT: full-bleed wine hero, light bands below, saffron call-to-action band, wine footer. */
 :root{color-scheme:light dark;
 --bg:light-dark(#fffaf3,#170a0f);--card:light-dark(#ffffff,#241218);--ink:light-dark(#22141a,#f7ede6);--mute:light-dark(#6d5a60,#c7b3b8);
@@ -21,7 +21,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1,h2,h3{font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.12;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(36px,5.4vw,58px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:21px}
 p{margin:0 0 1em}a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
@@ -36,7 +36,7 @@ p{margin:0 0 1em}a{color:inherit}
 /* nav */
 header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--wine) 94%,transparent);backdrop-filter:blur(10px);color:#fff}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;font:700 20px Fraunces,serif;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Montserrat,Arial,sans-serif;text-decoration:none}
 .logo svg{width:34px;height:34px}
 .links{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
 .links a{display:block;padding:12px 14px;border-radius:10px;text-decoration:none;font-weight:500}
@@ -75,14 +75,14 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--wine)
 .res{background:var(--wine);color:#fff;border-radius:20px;padding:30px;position:sticky;top:92px}
 .meter{height:12px;background:#ffffff26;border-radius:99px;overflow:hidden;margin:14px 0 18px}
 .meter i{display:block;height:100%;width:0;background:var(--saf);border-radius:99px;transition:width .4s}
-.score{font:700 clamp(44px,6vw,64px)/1 Fraunces,serif}
+.score{font:700 clamp(44px,6vw,64px)/1 Montserrat,Arial,sans-serif}
 .res p{color:#f3dfe5}
 @media(max-width:820px){.check{grid-template-columns:1fr}.res{position:static}}
 /* packages */
 .pk{display:flex;flex-direction:column}
 .pk.hot{border:2px solid var(--saf);position:relative}
 .badge{position:absolute;top:-14px;left:24px;background:var(--saf);color:#2a0a14;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px}
-.price{font:700 26px Fraunces,serif;margin:4px 0 14px;white-space:nowrap}
+.price{font:700 26px Montserrat,Arial,sans-serif;margin:4px 0 14px;white-space:nowrap}
 .pk ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
 .pk li{padding:8px 0;border-top:1px solid var(--line);color:var(--ink)}
 .pk li::before{content:"✓";color:light-dark(var(--wine2),var(--saf));font-weight:700;margin-right:10px}
@@ -170,7 +170,7 @@ thesolution</a>
 <rect x="20" y="52" width="480" height="4" rx="2" fill="#00000033"/>
 <g class="tk"><g transform="translate(50 50)"><rect x="4" y="6" width="124" height="168" rx="6" fill="#00000040"/><rect width="124" height="168" rx="6" fill="#fffdf8"/><rect width="124" height="34" rx="6" fill="#f0a422"/><text x="14" y="23" font-family="Inter Tight,sans-serif" font-weight="700" font-size="14" fill="#2a0a14">IZMAKSAS</text><use href="#ln" x="14" y="52"/><use href="#ln" x="14" y="70" transform="scale(1)"/><rect x="14" y="88" width="70" height="7" rx="3.5" fill="#d9cfc7"/><rect x="14" y="120" width="96" height="30" rx="6" fill="#5b1428"/><text x="62" y="140" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="13" fill="#fff">PĀRTIKA %</text></g></g>
 <g class="tk"><g transform="translate(198 50)"><rect x="4" y="6" width="124" height="190" rx="6" fill="#00000040"/><rect width="124" height="190" rx="6" fill="#fffdf8"/><rect width="124" height="34" rx="6" fill="#5b1428"/><text x="14" y="23" font-family="Inter Tight,sans-serif" font-weight="700" font-size="14" fill="#fff">KOMANDA</text><g fill="#5b1428"><circle cx="30" cy="64" r="11"/><circle cx="62" cy="64" r="11"/><circle cx="94" cy="64" r="11"/></g><use href="#ln" x="14" y="92"/><use href="#ln" x="14" y="110"/><rect x="14" y="128" width="60" height="7" rx="3.5" fill="#d9cfc7"/><rect x="14" y="150" width="96" height="26" rx="13" fill="#f0a422"/><text x="62" y="167" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="12" fill="#2a0a14">GRAFIKS ✓</text></g></g>
-<g class="tk"><g transform="translate(346 50)"><rect x="4" y="6" width="124" height="160" rx="6" fill="#00000040"/><rect width="124" height="160" rx="6" fill="#fffdf8"/><rect width="124" height="34" rx="6" fill="#f0a422"/><text x="14" y="23" font-family="Inter Tight,sans-serif" font-weight="700" font-size="14" fill="#2a0a14">ĒDIENKARTE</text><g fill="#d9cfc7"><rect x="14" y="52" width="70" height="7" rx="3.5"/><rect x="14" y="72" width="84" height="7" rx="3.5"/><rect x="14" y="92" width="58" height="7" rx="3.5"/></g><g fill="#5b1428"><rect x="96" y="50" width="14" height="11" rx="2"/><rect x="96" y="90" width="14" height="11" rx="2"/></g><text x="14" y="140" font-family="Fraunces,serif" font-weight="700" font-size="20" fill="#5b1428">€ ↑</text></g></g>
+<g class="tk"><g transform="translate(346 50)"><rect x="4" y="6" width="124" height="160" rx="6" fill="#00000040"/><rect width="124" height="160" rx="6" fill="#fffdf8"/><rect width="124" height="34" rx="6" fill="#f0a422"/><text x="14" y="23" font-family="Inter Tight,sans-serif" font-weight="700" font-size="14" fill="#2a0a14">ĒDIENKARTE</text><g fill="#d9cfc7"><rect x="14" y="52" width="70" height="7" rx="3.5"/><rect x="14" y="72" width="84" height="7" rx="3.5"/><rect x="14" y="92" width="58" height="7" rx="3.5"/></g><g fill="#5b1428"><rect x="96" y="50" width="14" height="11" rx="2"/><rect x="96" y="90" width="14" height="11" rx="2"/></g><text x="14" y="140" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="20" fill="#5b1428">€ ↑</text></g></g>
 <rect x="0" y="380" width="520" height="34" rx="6" fill="url(#pass)"/>
 <rect x="0" y="408" width="520" height="62" fill="#3d0c1b" opacity=".6"/>
 <ellipse cx="270" cy="384" rx="130" ry="22" fill="#00000055"/>
